@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Login - Turmeric App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .left-side {
+      flex: 6;
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('https://plantsinformation.com/wp-content/uploads/Turmeric.jpg') no-repeat center center;
+      background-size: cover;
+    }
+
+    .right-side {
+      flex: 4;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      animation: slideUp 0.6s ease-in-out;
+    }
+
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo a {
+      margin-right: 12px;
+      color: #ba6306;
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 36px;
+      color: #dd8034;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ce731d;
+      margin-bottom: 25px;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #aaa;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 12px 12px 40px;
+      border: 1.5px solid #dcdcdc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: border 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #ce731d;
+      outline: none;
+      box-shadow: 0 0 4px rgba(25, 55, 109, 0.2);
+    }
+
+    .forgot-password {
+      text-align: right;
+      font-size: 13px;
+      margin: -12px 0 18px;
+    }
+
+    .forgot-password a {
+      color: #918f95;
+      text-decoration: none;
+    }
+
+    .forgot-password a:hover {
+      color: #ff9036;
+      text-decoration: underline;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      background-color: #ce731d;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0a6e11;
+    }
+
+    .google-login-container {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s;
+      text-decoration: none;
+      color: #444;
+    }
+
+    .google-btn:hover {
+      background-color: #f1f1f1;
+    }
+
+    .google-btn svg {
+      height: 20px;
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    .form-footer {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    .form-footer a {
+      color: #ce731d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media screen and (max-width: 992px) {
+      body {
+        flex-direction: column;
+      }
+
+      .left-side {
+        flex: none;
+        height: 200px;
+      }
+
+      .right-side {
+        flex: none;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="left-side"></div>
+  <div class="right-side">
+    <div class="form-container">
+      <div class="logo">
+        <a href="{{ url_for('index') }}" title="Home">
+          <i class="fas fa-home"></i>
+        </a>
+        <i class="fas fa-seedling"></i>
+      </div>
+      <h2>Customer Login</h2>
+      <form action="/customer_login" method="POST">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" placeholder="Email Address" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" name="password" placeholder="Password" required />
+        </div>
+        <div class="forgot-password">
+  <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+</div>
+
+        <button type="submit">Login</button>
+        <div class="form-footer">
+          <p>Not a member? <a href="/customer_signup">Signup now</a></p>
+        </div>
+      </form>
+      <div class="google-login-container">
+        <p style="margin: 15px 0; color: #555;">or</p>
+        <a class="google-btn" href="{{ url_for('google_login') }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+            <path fill="#fbc02d" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-5.9 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 7.3 29.3 5 24 5 13.5 5 5 13.5 5 24s8.5 19 19 19 19-8.5 19-19c0-1.2-.1-2.5-.4-3.5z"/>
+            <path fill="#e53935" d="M6.3 14.1l6.6 4.8C14.4 15.1 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 7.3 29.3 5 24 5c-7.5 0-13.8 4.1-17.2 9.1z"/>
+            <path fill="#4caf50" d="M24 43c5.3 0 10.1-2 13.6-5.2l-6.3-5.2c-2.1 1.6-4.7 2.4-7.3 2.4-5.4 0-9.8-3.4-11.4-8.1l-6.6 5.1C10.3 38.8 16.6 43 24 43z"/>
+            <path fill="#1565c0" d="M43.6 20.5H42V20H24v8h11.3c-0.7 2.1-2.1 3.9-4 5.2l6.3 5.2C39.6 36.6 43 30.8 43.6 20.5z"/>
+          </svg>
+          Continue with Google
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

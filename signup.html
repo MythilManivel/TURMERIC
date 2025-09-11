@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Owner Signup - Turmeric Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/f/fb/Turmeric_field.jpg") no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-container {
+      width: 90%;
+      max-width: 440px;
+      padding: 40px 36px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      color: #333;
+      animation: slideIn 0.8s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      color: #02248b; /* Darker heading */
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ce7a0d, hsl(38, 86%, 54%));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 46px 14px 14px;
+      border: 1.5px solid #ccc;
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 15px;
+      transition: border 0.3s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #f3a305e0;
+      outline: none;
+    }
+
+    .form-group label {
+      position: absolute;
+      top: -8px;
+      left: 14px;
+      background: #fff;
+      padding: 0 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .form-group .material-icons {
+      position: absolute;
+      top: 13px;
+      right: 14px;
+      color: #888;
+      pointer-events: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(to right, #dd7c2d, #e29a15);
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(230, 222, 89, 0.4);
+    }
+
+    .switch-page {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #444;
+      text-align: center;
+    }
+
+    .switch-page a {
+      color: #d49203f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .switch-page a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .signup-container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>Turmeric Portal</h1>
+    <p class="tagline">Owner Signup</p><br>
+
+    <form action="/signup" method="POST">
+      <div class="form-group">
+        <input type="text" name="username" required placeholder=" ">
+        <label>Username</label>
+        <span class="material-icons">person</span>
+      </div>
+
+      <div class="form-group">
+        <input type="email" name="email" required placeholder=" ">
+        <label>Email</label>
+        <span class="material-icons">email</span>
+      </div>
+
+      <div class="form-group">
+        <input type="text" name="phone" required placeholder=" ">
+        <label>Phone</label>
+        <span class="material-icons">phone</span>
+      </div>
+
+      <div class="form-group">
+        <input type="password" name="password" required placeholder=" ">
+        <label>Password</label>
+        <span class="material-icons">lock</span>
+      </div>
+
+      <button type="submit">Sign Up</button>
+
+      <p class="switch-page">Already have an account? <a href="/owner_login">Login</a></p>
+
+    </form>
+  </div>
+</body>
+</html>

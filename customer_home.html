@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turmeric AI Dashboard</title>
+  <style>
+    :root {
+      --main-color: #f4a300;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #fffdf2;
+      --bg-dark: #1e1e1e;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-light);
+      transition: 0.3s ease;
+    }
+
+    header {
+      background-color: var(--main-color);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-size: 22px;
+    }
+
+    .dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: var(--text-dark);
+    }
+
+    .card p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card a, .button {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: var(--main-color);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chatbot, .assistant {
+      position: fixed;
+      right: 20px;
+      background-color: #0b7dda;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .chatbot { bottom: 80px; }
+    .assistant { bottom: 130px; }
+
+    footer {
+      background-color: var(--main-color);
+      text-align: center;
+      padding: 15px;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .dark-toggle {
+      cursor: pointer;
+      background: #333;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+    }
+
+    #help-box {
+      display: none;
+      position: fixed;
+      bottom: 190px;
+      right: 20px;
+      background-color: #fff;
+      color: #000;
+      width: 250px;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>Turmeric AI Dashboard</div>
+    <div>
+      Welcome, {{ customer_name }} &nbsp;
+      <span class="dark-toggle" onclick="toggleDarkMode()">🌓</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h3>Leaf Disease Classifier</h3>
+      <p>Upload a turmeric leaf to detect if it's healthy or infected.</p>
+      <a href="/classify-leaf">Try Now</a>
+    </div>
+
+    <div class="card">
+      <h3>Turmeric Age Detector</h3>
+      <p>Check if turmeric is fresh or old (single or bulk image).</p>
+      <a href="/detect-age">Try Now</a>
+    </div>
+
+    <div class="card">
+      <h3>Turmeric Dimension Estimator</h3>
+      <p>Analyze turmeric dimensions from an image accurately.</p>
+      <a href="/detect-dimension">Try Now</a>
+    </div>
+
+    <div class="card">
+      <h3>Smart Crop Recommendation</h3>
+      <p>Get personalized fertilizer and care tips based on your upload.</p>
+      <a href="/recommendation">Get Tips</a>
+    </div>
+
+    <div class="card">
+      <h3>Live Camera Upload</h3>
+      <p>Capture leaf or turmeric photo using your webcam.</p>
+      <a href="/camera-upload">Open Camera</a>
+    </div>
+
+    <div class="card">
+      <h3>Recent Results</h3>
+      <p>Review your last 3 analyses quickly and download reports.</p>
+      <a href="/recent-results">View History</a>
+    </div>
+  </div>
+
+  <div id="help-box">
+    <strong>Quick Help</strong>
+    <ul>
+      <li>Use clear images with plain background</li>
+      <li>Upload only .jpg or .png formats</li>
+      <li>Need help? Use Chatbot below</li>
+    </ul>
+  </div>
+
+  <a class="assistant" onclick="toggleHelpBox()">❓ Help</a>
+  <a class="chatbot" href="/chatbot" target="_blank">💬 Ask AI Chatbot</a>
+
+  <footer>
+    © 2025 Turmeric Smart App | Powered by AI
+  </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function toggleHelpBox() {
+      const box = document.getElementById("help-box");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+  </script>
+</body>
+</html>
